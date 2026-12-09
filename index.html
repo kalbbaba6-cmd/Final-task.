@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التخطيط للبرامج وهندسة واجهاتها قبل البرمجة - Final Task</title>
+    <style>
+        /* إعدادات الألوان والمتغيرات */
+        :root {
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --primary-color: #2b6cb0;
+            --accent-color: #3182ce;
+            --header-bg: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+            --border-color: #e2e8f0;
+            --table-even: #f7fafc;
+        }
+
+        /* ألوان الوضع الليلي */
+        body.dark-mode {
+            --bg-color: #1a202c;
+            --card-bg: #2d3748;
+            --text-color: #edf2f7;
+            --primary-color: #63b3ed;
+            --accent-color: #4299e1;
+            --header-bg: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            --border-color: #4a5568;
+            --table-even: #252e3f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            background-color: #1a202c;
+            padding: 0.8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #63b3ed;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.3rem;
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* الترويسة */
+        .hero-header {
+            background: var(--header-bg);
+            color: #ffffff;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .hero-header h1 {
+            margin: 0;
+            font-size: 2.1rem;
+        }
+
+        .hero-header p {
+            margin-top: 0.6rem;
+            color: #cbd5e0;
+            font-size: 1.1rem;
+        }
+
+        /* صندوق الترحيب */
+        .welcome-box {
+            margin-top: 1.5rem;
+        }
+
+        .btn-welcome {
+            background-color: #ecc94b;
+            color: #1a202c;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-welcome:hover {
+            background-color: #f6e05e;
+            transform: translateY(-2px);
+        }
+
+        .welcome-message {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 1rem auto 0;
+            font-weight: 600;
+        }
+
+        /* الحاوية والأقسام */
+        .container {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card-section {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            margin-bottom: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: block;
+            border: 1px solid var(--border-color);
+        }
+
+        /* البطاقات الداخلية */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-color);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .feature-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .steps-list li {
+            margin-bottom: 0.7rem;
+        }
+
+        /* الجداول */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        table, th, td {
+            border: 1px solid var(--border-color);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-even);
+        }
+
+        /* قسم المراجع وزر الإخفاء */
+        .section-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header-flex h2 {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .btn-toggle {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .references {
+            background-color: var(--bg-color);
+            padding: 1.2rem 2.2rem;
+            border-radius: 8px;
+            margin: 0;
+        }
+
+        /* التذييل */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #1a202c;
+            color: #a0aec0;
+            margin-top: 3rem;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#intro">المقدمة</a></li>
+            <li><a href="#importance">الأهمية</a></li>
+            <li><a href="#steps">خطوات التنفيذ</a></li>
+            <li><a href="#comparison">المقارنة</a></li>
+            <li><a href="#references-sec">المراجع</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button type="button" class="btn-secondary" onclick="changeBgColor()">🎨 تغيير الخلفية</button>
+            <button type="button" class="btn-secondary" onclick="toggleDarkMode()">🌙 الوضع الليلي</button>
+        </div>
+    </nav>
+
+    <header class="hero-header">
+        <h1>التخطيط للبرامج وهندسة واجهاتها قبل البرمجة</h1>
+        <p>مقرر تطبيقات الإنترنت - شعبة نظم معلومات إدارية</p>
+        
+        <div class="welcome-box">
+            <button type="button" class="btn-welcome" onclick="showWelcomeMessage()">👋 اضغط للترحيب</button>
+            <p id="welcome-text" class="welcome-message"></p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="intro" class="card-section">
+            <h2>مقدمة البحث</h2>
+            <p>
+                يُعد التخطيط المسبق وهندسة واجهات المستخدم (Wireframing) حجر الأساس في بناء أي موقع ويب أو تطبيق ناجح. بدلاً من البدء بكتابة الأكواد البرمجية مباشرة، يساعد التخطيط على تصور هيكل الصفحة وتوزيع العناصر وتحديد تجربة المستخدم (UX) بوضوح، مما يوفر الوقت والجهد ويقلل من الأخطاء البرمجية لاحقًا.
+            </p>
+            <img src="wireframe.jpg" alt="نموذج تخطيط وهندسة واجهات المستخدم" class="hero-image">
+        </section>
+
+        <section id="importance" class="card-section">
+            <h2>أهمية هندسة الواجهات (Wireframing)</h2>
+            <div class="cards-grid">
+                <div class="feature-card">
+                    <h3>🎯 وضوح الرؤية</h3>
+                    <p>تحديد أماكن القوائم، الأزرار، المحتوى النصي، والصور بدقة قبل كتابة سطر كود واحد.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✨ تحسين تجربة المستخدم</h3>
+                    <p>ضمان سهولة التنقل داخل الموقع وتقليل تشتت الزائر والوصول للمعلومة بسرعة.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⏱️ توفير الوقت والتكلفة</h3>
+                    <p>اكتشاف مشكلات التصميم وتعديلها على الورق أسهل وأسرع بكثير من تعديل الكود البرمجي.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="steps" class="card-section">
+            <h2>خطوات التخطيط العملي لأي موقع</h2>
+            <ol class="steps-list">
+                <li><strong>تحديد الهدف والجمهور:</strong> معرفة الغرض الأساسي من الموقع والفئة التي ستستخدمه.</li>
+                <li><strong>رسم هيكل الصفحات (Sitemap):</strong> تحديد الصفحات الرئيسية والفرعية وطريقة الربط بينها.</li>
+                <li><strong>تصميم المخطط الهيكلي (Wireframe):</strong> توزيع العناصر الأساسية (الهيدر، المحتوى، الفوتر) بالأبيض والأسود.</li>
+                <li><strong>اختبار تجربة المستخدم:</strong> التأكد من أن المسار واضح وسهل قبل اختيار الألوان والخطوط.</li>
+                <li><strong>البدء في البرمجة:</strong> تحويل المخطط النهائي إلى أكواد HTML و CSS و JavaScript.</li>
+            </ol>
+        </section>
+
+        <section id="comparison" class="card-section">
+            <h2>مقارنة بين مراحل التصميم قبل البرمجة</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المرحلة</th>
+                            <th>الوصف</th>
+                            <th>الأدوات المستخدمة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. التخطيط الورقي (Sketching)</td>
+                            <td>رسم سريع للأفكار وتوزيع العناصر الأساسية بالقلم والورقة.</td>
+                            <td>ورق وقلم</td>
+                        </tr>
+                        <tr>
+                            <td>2. المخطط الهيكلي (Wireframe)</td>
+                            <td>تصميم رقمي بالأبيض والأسود يوضح هيكل الصفحة بدون ألوان أو صور نهائية.</td>
+                            <td>Figma, Balsamiq, Adobe XD</td>
+                        </tr>
+                        <tr>
+                            <td>3. النموذج الأولي (Prototype)</td>
+                            <td>نسخة تفاعلية تحاكي طريقة عمل الموقع وتنقلات المستخدم قبل كتابة الكود.</td>
+                            <td>Figma, InVision</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="references-sec" class="card-section">
+            <div class="section-header-flex">
+                <h2>المراجع العلمية</h2>
+                <button type="button" class="btn-toggle" onclick="toggleReferences()">إخفاء / إظهار المراجع</button>
+            </div>
+            <ul id="references-list" class="references">
+                <li>Garrett, J. J. (2010). <em>The Elements of User Experience: User-Centered Design for the Web and Beyond</em>.</li>
+                <li>توثيق شبكة مطوري موزيلا (MDN Web Docs) حول هيكلة صفحات الويب بلغة HTML.</li>
+                <li>مقالات متخصصة في هندسة الواجهات وتجربة المستخدم (Nielsen Norman Group).</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>إعداد الطالبة: شهد سعد السيد فؤاد | مقرر تطبيقات الإنترنت 2026</p>
+    </footer>
+
+    <script>
+        function showWelcomeMessage() {
+            const welcomeText = document.getElementById('welcome-text');
+            const message = "أهلاً بك في صفحتي البحثية! يسعدني استعراضك لموضوع هندسة واجهات المستخدم (Wireframing).";
+            welcomeText.textContent = "✨ " + message;
+            welcomeText.style.display = "block";
+            alert(message);
+        }
+
+        function toggleDarkMode() {
+            document.body.style.backgroundColor = "";
+            document.body.classList.toggle('dark-mode');
+        }
+
+        const bgColors = ['#f0f4f8', '#fdf6ec', '#eef7f2', '#f5eef8'];
+        let colorIndex = 0;
+        function changeBgColor() {
+            document.body.classList.remove('dark-mode');
+            document.body.style.backgroundColor = bgColors[colorIndex];
+            colorIndex = (colorIndex + 1) % bgColors.length;
+        }
+
+        function toggleReferences() {
+            const refList = document.getElementById('references-list');
+            const currentDisplay = window.getComputedStyle(refList).display;
+            refList.style.display = (currentDisplay === "none") ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>
